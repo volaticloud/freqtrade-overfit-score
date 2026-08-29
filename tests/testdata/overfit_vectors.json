@@ -1,0 +1,439 @@
+[
+  {
+    "name": "held_up_clean",
+    "kind": "split",
+    "is": {
+      "totalTrades": 300,
+      "profitTotal": 12,
+      "sharpe": 2.5,
+      "profitFactor": 1.8,
+      "winRate": 0.55
+    },
+    "oos": {
+      "totalTrades": 80,
+      "profitTotal": 11.5,
+      "sharpe": 2.4,
+      "profitFactor": 1.75,
+      "winRate": 0.54
+    },
+    "expected": {
+      "score": 4,
+      "band": "LOW",
+      "factors": [
+        "out-of-sample performance held up"
+      ]
+    }
+  },
+  {
+    "name": "severe_degradation",
+    "kind": "split",
+    "is": {
+      "totalTrades": 300,
+      "profitTotal": 12,
+      "sharpe": 2.5,
+      "profitFactor": 1.8,
+      "winRate": 0.55
+    },
+    "oos": {
+      "totalTrades": 90,
+      "profitTotal": 0.4,
+      "sharpe": 0.1,
+      "profitFactor": 1.02,
+      "winRate": 0.41
+    },
+    "expected": {
+      "score": 79,
+      "band": "HIGH",
+      "factors": [
+        "Sharpe 2.5→0.1 OOS",
+        "Total return 12→0.4 OOS",
+        "Profit factor 1.8→1.02 OOS",
+        "Win rate 0.55→0.41 OOS"
+      ]
+    }
+  },
+  {
+    "name": "thin_oos_penalty",
+    "kind": "split",
+    "is": {
+      "totalTrades": 300,
+      "profitTotal": 12,
+      "sharpe": 2.5,
+      "profitFactor": 1.8,
+      "winRate": 0.55
+    },
+    "oos": {
+      "totalTrades": 5,
+      "profitTotal": 11.9,
+      "sharpe": 2.49,
+      "profitFactor": 1.79,
+      "winRate": 0.55
+    },
+    "expected": {
+      "score": 64,
+      "band": "HIGH",
+      "factors": [
+        "only 5 OOS trades"
+      ]
+    }
+  },
+  {
+    "name": "zero_oos_trades",
+    "kind": "split",
+    "is": {
+      "totalTrades": 300,
+      "profitTotal": 12,
+      "sharpe": 2.5,
+      "profitFactor": 1.8,
+      "winRate": 0.55
+    },
+    "oos": {
+      "totalTrades": 0,
+      "profitTotal": 0,
+      "sharpe": 0,
+      "profitFactor": 0,
+      "winRate": 0
+    },
+    "expected": {
+      "score": 100,
+      "band": "HIGH",
+      "factors": [
+        "Sharpe 2.5→0 OOS",
+        "Total return 12→0 OOS",
+        "Profit factor 1.8→0 OOS",
+        "Win rate 0.55→0 OOS",
+        "only 0 OOS trades"
+      ]
+    }
+  },
+  {
+    "name": "exactly_min_reliable_trades",
+    "kind": "split",
+    "is": {
+      "totalTrades": 300,
+      "profitTotal": 12,
+      "sharpe": 2.5,
+      "profitFactor": 1.8,
+      "winRate": 0.55
+    },
+    "oos": {
+      "totalTrades": 20,
+      "profitTotal": 11.5,
+      "sharpe": 2.4,
+      "profitFactor": 1.75,
+      "winRate": 0.54
+    },
+    "expected": {
+      "score": 4,
+      "band": "LOW",
+      "factors": [
+        "out-of-sample performance held up"
+      ]
+    }
+  },
+  {
+    "name": "unprofitable_is_floors_band",
+    "kind": "split",
+    "is": {
+      "totalTrades": 300,
+      "profitTotal": -3,
+      "sharpe": -0.5,
+      "profitFactor": 0.8,
+      "winRate": 0.3
+    },
+    "oos": {
+      "totalTrades": 100,
+      "profitTotal": -3.1,
+      "sharpe": -0.5,
+      "profitFactor": 0.8,
+      "winRate": 0.3
+    },
+    "expected": {
+      "score": 25,
+      "band": "MODERATE",
+      "factors": [
+        "in-sample strategy was unprofitable — overfit risk is not a meaningful signal"
+      ]
+    }
+  },
+  {
+    "name": "is_profit_positive_but_pf_below_one",
+    "kind": "split",
+    "is": {
+      "totalTrades": 300,
+      "profitTotal": 1,
+      "sharpe": 0.2,
+      "profitFactor": 0.95,
+      "winRate": 0.4
+    },
+    "oos": {
+      "totalTrades": 100,
+      "profitTotal": 0.9,
+      "sharpe": 0.19,
+      "profitFactor": 0.94,
+      "winRate": 0.4
+    },
+    "expected": {
+      "score": 25,
+      "band": "MODERATE",
+      "factors": [
+        "in-sample strategy was unprofitable — overfit risk is not a meaningful signal"
+      ]
+    }
+  },
+  {
+    "name": "oos_beats_is_no_negative_degradation",
+    "kind": "split",
+    "is": {
+      "totalTrades": 300,
+      "profitTotal": 12,
+      "sharpe": 2.5,
+      "profitFactor": 1.8,
+      "winRate": 0.55
+    },
+    "oos": {
+      "totalTrades": 200,
+      "profitTotal": 30,
+      "sharpe": 5,
+      "profitFactor": 3,
+      "winRate": 0.7
+    },
+    "expected": {
+      "score": 0,
+      "band": "LOW",
+      "factors": [
+        "out-of-sample performance held up"
+      ]
+    }
+  },
+  {
+    "name": "all_optional_metrics_nil",
+    "kind": "split",
+    "is": {
+      "totalTrades": 300,
+      "profitTotal": 10,
+      "sharpe": null,
+      "profitFactor": null,
+      "winRate": null
+    },
+    "oos": {
+      "totalTrades": 100,
+      "profitTotal": 5,
+      "sharpe": null,
+      "profitFactor": null,
+      "winRate": null
+    },
+    "expected": {
+      "score": 50,
+      "band": "MODERATE",
+      "factors": [
+        "Total return 10→5 OOS"
+      ]
+    }
+  },
+  {
+    "name": "nil_oos",
+    "kind": "split",
+    "is": {
+      "totalTrades": 300,
+      "profitTotal": 12,
+      "sharpe": 2.5,
+      "profitFactor": 1.8,
+      "winRate": 0.55
+    },
+    "expected": {
+      "score": 100,
+      "band": "HIGH",
+      "factors": [
+        "insufficient data to assess overfit"
+      ]
+    }
+  },
+  {
+    "name": "nil_is",
+    "kind": "split",
+    "oos": {
+      "totalTrades": 300,
+      "profitTotal": 12,
+      "sharpe": 2.5,
+      "profitFactor": 1.8,
+      "winRate": 0.55
+    },
+    "expected": {
+      "score": 100,
+      "band": "HIGH",
+      "factors": [
+        "insufficient data to assess overfit"
+      ]
+    }
+  },
+  {
+    "name": "non_finite_sharpe_excluded",
+    "kind": "split",
+    "is": {
+      "totalTrades": 300,
+      "profitTotal": 10,
+      "sharpe": "Infinity",
+      "profitFactor": 2,
+      "winRate": null
+    },
+    "oos": {
+      "totalTrades": 100,
+      "profitTotal": 9,
+      "sharpe": "NaN",
+      "profitFactor": 1.9,
+      "winRate": null
+    },
+    "expected": {
+      "score": 8,
+      "band": "LOW",
+      "factors": [
+        "Total return 10→9 OOS"
+      ]
+    }
+  },
+  {
+    "name": "wf_consistent",
+    "kind": "walkforward",
+    "windows": [
+      {
+        "totalTrades": 60,
+        "profitTotal": 5,
+        "sharpe": 1.5,
+        "profitFactor": 1.4,
+        "winRate": 0.52
+      },
+      {
+        "totalTrades": 58,
+        "profitTotal": 5.2,
+        "sharpe": 1.52,
+        "profitFactor": 1.42,
+        "winRate": 0.51
+      },
+      {
+        "totalTrades": 61,
+        "profitTotal": 4.9,
+        "sharpe": 1.48,
+        "profitFactor": 1.39,
+        "winRate": 0.53
+      }
+    ],
+    "expected": {
+      "score": 2,
+      "band": "LOW",
+      "factors": [
+        "performance consistent across 3 windows"
+      ]
+    }
+  },
+  {
+    "name": "wf_erratic",
+    "kind": "walkforward",
+    "windows": [
+      {
+        "totalTrades": 60,
+        "profitTotal": 12,
+        "sharpe": 3,
+        "profitFactor": 2.4,
+        "winRate": 0.62
+      },
+      {
+        "totalTrades": 55,
+        "profitTotal": -4,
+        "sharpe": -0.8,
+        "profitFactor": 0.7,
+        "winRate": 0.35
+      },
+      {
+        "totalTrades": 70,
+        "profitTotal": 1,
+        "sharpe": 0.3,
+        "profitFactor": 1.05,
+        "winRate": 0.48
+      }
+    ],
+    "expected": {
+      "score": 83,
+      "band": "HIGH",
+      "factors": [
+        "Sharpe ranged -0.8–3 across windows",
+        "Total return ranged -4–12 across windows",
+        "Profit factor ranged 0.7–2.4 across windows"
+      ]
+    }
+  },
+  {
+    "name": "wf_thin_window",
+    "kind": "walkforward",
+    "windows": [
+      {
+        "totalTrades": 60,
+        "profitTotal": 5,
+        "sharpe": 1.5,
+        "profitFactor": 1.4,
+        "winRate": 0.52
+      },
+      {
+        "totalTrades": 3,
+        "profitTotal": 5.1,
+        "sharpe": 1.51,
+        "profitFactor": 1.41,
+        "winRate": 0.52
+      }
+    ],
+    "expected": {
+      "score": 72,
+      "band": "HIGH",
+      "factors": [
+        "only 3 trades in the thinnest window"
+      ]
+    }
+  },
+  {
+    "name": "wf_single_window_insufficient",
+    "kind": "walkforward",
+    "windows": [
+      {
+        "totalTrades": 60,
+        "profitTotal": 5,
+        "sharpe": 1.5,
+        "profitFactor": null,
+        "winRate": null
+      }
+    ],
+    "expected": {
+      "score": 100,
+      "band": "HIGH",
+      "factors": [
+        "insufficient walk-forward windows to assess"
+      ]
+    }
+  },
+  {
+    "name": "wf_unprofitable_across_windows",
+    "kind": "walkforward",
+    "windows": [
+      {
+        "totalTrades": 60,
+        "profitTotal": -2,
+        "sharpe": -0.4,
+        "profitFactor": 0.85,
+        "winRate": 0.4
+      },
+      {
+        "totalTrades": 62,
+        "profitTotal": -2.1,
+        "sharpe": -0.41,
+        "profitFactor": 0.84,
+        "winRate": 0.4
+      }
+    ],
+    "expected": {
+      "score": 25,
+      "band": "MODERATE",
+      "factors": [
+        "strategy was unprofitable across the windows — consistency is not a meaningful signal"
+      ]
+    }
+  }
+]
