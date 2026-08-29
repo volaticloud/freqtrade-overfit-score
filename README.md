@@ -28,6 +28,12 @@ pip install freqtrade-overfit-score
 
 No dependencies. Python 3.9+.
 
+Until the first release lands on PyPI, install from source:
+
+```bash
+pip install git+https://github.com/volaticloud/freqtrade-overfit-score
+```
+
 ## The part most people get wrong
 
 The score needs two backtests, and producing them correctly matters more than
@@ -128,6 +134,13 @@ where it scores public marketplace strategies. Both implementations are pinned t
 the same golden vectors in `tests/testdata/overfit_vectors.json`, so a score from
 this package matches the platform's for identical inputs. If you find a case
 where they disagree, that's a bug worth reporting.
+
+## Releasing
+
+Publishing uses PyPI Trusted Publishing, so no API token is stored in this repo.
+Bump `version` in `pyproject.toml`, tag it, and cut a GitHub Release — the
+workflow refuses a tag that disagrees with `pyproject.toml`, and runs the golden
+vectors before it builds.
 
 ## Contributing
 
